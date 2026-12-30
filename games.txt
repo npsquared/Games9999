@@ -1,0 +1,8 @@
+# One game per line: <folder on games.npsquared.online>  <GitHub repo>
+# Each repo is copied into its folder, so a game's index.html ends up at
+# https://games.npsquared.online/<folder>/
+# Lines starting with # are ignored.
+snake      npsquared/PocketSnake
+bricks     npsquared/BrickGame9999
+tictactoe  npsquared/XsOs
+rally      npsquared/DotRally
