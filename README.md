@@ -28,5 +28,5 @@ Builds from game engines work too, with one limit: GitHub Pages can't set custom
 
 ## One-time setup
 
-1. Namecheap → npsquared.online → **Advanced DNS** → add a **CNAME Record** with Host `games` and Value `npsquared.github.io.`
+1. Cloudflare (which runs DNS for npsquared.online) → **DNS** → **Records** → add a **CNAME** with Name `games` and Target `npsquared.github.io`, with Proxy status **DNS only** (grey cloud). GitHub has to see the request directly to issue the HTTPS certificate.
 2. In this repo, **Settings → Pages**: set **Source** to **GitHub Actions**, set **Custom domain** to `games.npsquared.online`, and tick **Enforce HTTPS** once the certificate is ready.
