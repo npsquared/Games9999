@@ -18,5 +18,17 @@ grep -vE '^\s*(#|$)' games.txt | while read -r folder repo _; do
 done
 
 rm -rf _games
+
+# Add the GoatCounter visit counter to every page (hub and games), just
+# before </head>. The snippet lives in scripts/goatcounter.html.
+find _site -name '*.html' -print0 | while IFS= read -r -d '' page; do
+  if grep -q '</head>' "$page"; then
+    awk -v snippet="scripts/goatcounter.html" '
+      !done && /<\/head>/ { while ((getline line < snippet) > 0) print line; done = 1 }
+      { print }' "$page" > "$page.tmp" && mv "$page.tmp" "$page"
+    echo "Counter added to ${page#_site/}"
+  fi
+done
+
 echo "Built _site:"
 find _site -maxdepth 2 -name index.html | sort
