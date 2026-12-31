@@ -17,6 +17,10 @@ To build and preview locally: `./scripts/build-site.sh`, then serve `_site/` (fo
 
 The build adds the GoatCounter and Cloudflare Web Analytics snippets in `scripts/analytics.html` to every page just before `</head>`, so the hub and each game are counted without touching the game repos. Counts show at https://npsquared.goatcounter.com, with the host at the start of each path (for example `games.npsquared.online/snake/`). Cloudflare's numbers are under **Web Analytics** > games.npsquared.online. Neither sets cookies. Pages opened from `localhost` or a file aren't counted.
 
+## Icons
+
+The tab and home-screen icons (a falling brick on the Games 9999 LCD) live in `icons/` and are copied to the site root by the build. The build also adds the tags in `scripts/icons.html` to every page that doesn't set its own icon, so each game shows it too. A game can use its own icon by adding a `<link rel="icon">` to its page. To change the art, edit it in `scripts/make-icons.py` and run `python3 scripts/make-icons.py games icons` (needs Pillow).
+
 ## Adding a game
 
 1. Put the game's web build in a public repo, with `index.html` at the root.
