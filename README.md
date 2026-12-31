@@ -4,7 +4,7 @@ The games site at **https://games.npsquared.online**. The landing page shows a c
 
 - [Pocket Snake](https://games.npsquared.online/snake/)
 - [Brick Game 9999](https://games.npsquared.online/bricks/)
-- [Noomi's Tic Tac Toe](https://games.npsquared.online/tictactoe/)
+- [Tic Tac Toe](https://games.npsquared.online/tictactoe/)
 - [Dot Rally](https://games.npsquared.online/rally/)
 
 ## How it works
