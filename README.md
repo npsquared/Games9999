@@ -19,7 +19,7 @@ The build adds the GoatCounter and Cloudflare Web Analytics snippets in `scripts
 
 ## Icons
 
-The tab and home-screen icons (a falling brick on the Games 9999 LCD) live in `icons/` and are copied to the site root by the build. The build also adds the tags in `scripts/icons.html` to every page that doesn't set its own icon, so each game shows it too. A game can use its own icon by adding a `<link rel="icon">` to its page. To change the art, edit it in `scripts/make-icons.py` and run `python3 scripts/make-icons.py games icons` (needs Pillow).
+The tab and home-screen icons (a purple T brick falling onto a coloured stack) live in `icons/` and are copied to the site root by the build. The build also adds the tags in `scripts/icons.html` to every page that doesn't set its own icon, so each game shows it too. A game can use its own icon by adding a `<link rel="icon">` to its page. To change the art, edit it in `scripts/make-icons.py` and run `python3 scripts/make-icons.py games icons` (needs Pillow).
 
 ## Adding a game
 
