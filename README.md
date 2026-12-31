@@ -15,7 +15,7 @@ To build and preview locally: `./scripts/build-site.sh`, then serve `_site/` (fo
 
 ## Visit counts
 
-The build adds the GoatCounter snippet in `scripts/goatcounter.html` to every page just before `</head>`, so the hub and each game are counted without touching the game repos. Counts show at https://npsquared.goatcounter.com, with the host at the start of each path (for example `games.npsquared.online/snake/`). GoatCounter sets no cookies. Pages opened from `localhost` or a file aren't counted.
+The build adds the GoatCounter and Cloudflare Web Analytics snippets in `scripts/analytics.html` to every page just before `</head>`, so the hub and each game are counted without touching the game repos. Counts show at https://npsquared.goatcounter.com, with the host at the start of each path (for example `games.npsquared.online/snake/`). Cloudflare's numbers are under **Web Analytics** > games.npsquared.online. Neither sets cookies. Pages opened from `localhost` or a file aren't counted.
 
 ## Adding a game
 
