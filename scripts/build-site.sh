@@ -7,6 +7,7 @@ cd "$(dirname "$0")/.."
 rm -rf _site _games
 mkdir -p _site _games
 cp index.html CNAME _site/
+cp icons/* _site/
 touch _site/.nojekyll
 
 grep -vE '^\s*(#|$)' games.txt | while read -r folder repo _; do
@@ -28,6 +29,18 @@ find _site -name '*.html' -print0 | while IFS= read -r -d '' page; do
       !done && /<\/head>/ { while ((getline line < snippet) > 0) print line; done = 1 }
       { print }' "$page" > "$page.tmp" && mv "$page.tmp" "$page"
     echo "Counter added to ${page#_site/}"
+  fi
+done
+
+# Add the favicon tags to every page that doesn't already set its own icon,
+# so the hub and each game get the Games 9999 icon. The tags are in
+# scripts/icons.html.
+find _site -name '*.html' -print0 | while IFS= read -r -d '' page; do
+  if grep -q '</head>' "$page" && ! grep -qiE '<link[^>]+rel="?(shortcut )?icon' "$page"; then
+    awk -v snippet="scripts/icons.html" '
+      !done && /<\/head>/ { while ((getline line < snippet) > 0) print line; done = 1 }
+      { print }' "$page" > "$page.tmp" && mv "$page.tmp" "$page"
+    echo "Icon added to ${page#_site/}"
   fi
 done
 
