@@ -13,6 +13,10 @@ Each game keeps living in its own repository. A GitHub Actions workflow (`.githu
 
 To build and preview locally: `./scripts/build-site.sh`, then serve `_site/` (for example `python3 -m http.server -d _site`).
 
+## Visit counts
+
+The build adds the GoatCounter snippet in `scripts/goatcounter.html` to every page just before `</head>`, so the hub and each game are counted without touching the game repos. Counts show at https://npsquared.goatcounter.com, with the host at the start of each path (for example `games.npsquared.online/snake/`). GoatCounter sets no cookies. Pages opened from `localhost` or a file aren't counted.
+
 ## Adding a game
 
 1. Put the game's web build in a public repo, with `index.html` at the root.
